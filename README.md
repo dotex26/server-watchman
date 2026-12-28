@@ -187,3 +187,7 @@ python3 tests/test_watchman.py
 sudo /opt/watchman/uninstall.sh            # keeps settings and history
 sudo /opt/watchman/uninstall.sh --purge    # deletes them too
 ```
+
+## License
+
+[MIT](LICENSE)
