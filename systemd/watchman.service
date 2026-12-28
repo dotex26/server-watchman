@@ -1,0 +1,38 @@
+[Unit]
+Description=Watchman: SSH alerts and Telegram delivery (detection only)
+After=systemd-journald.service
+OnFailure=watchman-fail@%n.service
+StartLimitIntervalSec=600
+StartLimitBurst=8
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/python3 -I /opt/watchman/lib/run.py agent
+SupplementaryGroups=systemd-journal adm
+LoadCredential=telegram:/etc/watchman/secrets.env
+Restart=always
+RestartSec=5
+WatchdogSec=180
+TimeoutStartSec=180
+User=watchman
+Group=watchman
+StateDirectory=watchman
+StateDirectoryMode=0700
+UMask=0077
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

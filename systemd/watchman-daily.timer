@@ -1,0 +1,11 @@
+[Unit]
+Description=Watchman: daily report, 11:55 PM IST
+
+[Timer]
+OnCalendar=*-*-* 23:55:00 Asia/Kolkata
+AccuracySec=1s
+Persistent=yes
+Unit=watchman-report@daily.service
+
+[Install]
+WantedBy=timers.target

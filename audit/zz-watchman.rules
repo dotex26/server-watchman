@@ -1,0 +1,9 @@
+# Added for Watchman: record programs started by people who log in. Services are not recorded.
+# If the kernel's buffer fills up, drop records instead of slowing the server down.
+--backlog_wait_time 0
+-a always,exclude -F msgtype=PATH
+-a always,exclude -F msgtype=CWD
+-a always,exclude -F msgtype=PROCTITLE
+-a always,exit -F arch=b64 -S execve,execveat -F auid>=0 -F auid!=unset -k user_cmd
+-a always,exit -F arch=b32 -S execve,execveat -F auid>=0 -F auid!=unset -k user_cmd
+-w /etc/audit/ -p wa -k audit_config

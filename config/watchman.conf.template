@@ -1,0 +1,63 @@
+# Watchman settings. No secrets belong in this file. Restart watchman after a change.
+# Name and IP shown at the top of every message
+SERVER_NAME=My Server
+SERVER_IP=
+SERVER_ENV=production
+# 1 = write alerts to the local log only. 0 = send to Telegram.
+DRY_RUN=1
+
+# every = one alert for each successful login. group = repeats from the same address, user and key are counted.
+SSH_ALERT_MODE=every
+SSH_GROUP_MINUTES=15
+# Fingerprints (SHA256:...) of keys that log in constantly, space separated. Such a key alerts once per
+# address and user every SSH_QUIET_HOURS. Every login is still recorded. Empty = alert every time.
+SSH_QUIET_KEYS=
+SSH_QUIET_HOURS=24
+# 0 = Monday … 6 = Sunday, times in IST
+WORK_DAYS=0,1,2,3,4,5
+WORK_START=09:00
+WORK_END=21:00
+
+# Limits
+CPU_HIGH=85
+MEM_HIGH=90
+DISK_WARN=85
+DISK_CRIT=95
+INODE_HIGH=90
+IOWAIT_HIGH=30
+LOAD_FACTOR=1.5
+SUSTAIN_MIN=5
+SSH_FAIL_PER_IP=20
+SSH_FAIL_TOTAL=150
+HTTP_5XX_MIN=20
+HTTP_5XX_PCT=20
+CERT_WARN_DAYS=14
+
+# What to watch (space separated). Examples:
+#   SERVICES=ssh.service nginx.service mariadb.service
+#   HTTP_CHECKS=shop=https://shop.example.com/
+#   CERT_HOSTS=shop.example.com
+#   ACCESS_LOGS=shop=/var/log/nginx/access.log
+#   WATCH_FILES=/etc/nginx/sites-available/*
+#   LOCKFILES=shop=/var/www/shop/package-lock.json
+#   EXTRA_PACKAGES=phpmyadmin:Packagist:phpmyadmin/phpmyadmin@5.2.3
+# DOCKER=1 watches containers. DB_CHECK=1 reads the MariaDB/MySQL connection count.
+SERVICES=ssh.service fail2ban.service
+DOCKER=0
+CONTAINERS_IGNORE_RESTART=
+PIDFILES=
+DB_CHECK=0
+HTTP_CHECKS=
+CERT_HOSTS=
+ACCESS_LOGS=
+WATCH_FILES=
+LOCKFILES=
+EXTRA_PACKAGES=
+
+# 1 = answer /activity in the Telegram group. Needs auditd.
+ACTIVITY=0
+
+# Seconds to wait before sending reports, different on each server
+REPORT_DELAY=0
+KEEP_SAMPLES_DAYS=35
+KEEP_EVENTS_DAYS=180

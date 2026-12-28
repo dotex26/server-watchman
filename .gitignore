@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# Your real settings and secrets never belong in Git
+config/*.conf
+secrets.env
+*.db

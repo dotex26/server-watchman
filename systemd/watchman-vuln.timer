@@ -1,0 +1,11 @@
+[Unit]
+Description=Watchman: daily vulnerability check, 4:00 to 4:40 AM IST
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 Asia/Kolkata
+RandomizedDelaySec=40min
+FixedRandomDelay=yes
+Persistent=yes
+
+[Install]
+WantedBy=timers.target

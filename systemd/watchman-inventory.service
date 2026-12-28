@@ -1,0 +1,35 @@
+[Unit]
+Description=Watchman: list installed package versions (root, read-only, no network)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /opt/watchman/lib/probe.py inventory
+TimeoutStartSec=300
+User=root
+Group=watchman
+UMask=0027
+RuntimeDirectory=watchman-probe
+RuntimeDirectoryMode=0750
+RuntimeDirectoryPreserve=yes
+StateDirectory=watchman-probe
+StateDirectoryMode=0700
+Nice=10
+IOSchedulingClass=idle
+CPUSchedulingPolicy=batch
+LogLevelMax=notice
+SyslogLevel=notice
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_SYS_PTRACE
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native

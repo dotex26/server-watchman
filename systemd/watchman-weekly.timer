@@ -1,0 +1,11 @@
+[Unit]
+Description=Watchman: weekly report, Sunday 11:55 PM IST
+
+[Timer]
+OnCalendar=Sun *-*-* 23:55:05 Asia/Kolkata
+AccuracySec=1s
+Persistent=yes
+Unit=watchman-report@weekly.service
+
+[Install]
+WantedBy=timers.target
