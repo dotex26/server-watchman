@@ -32,15 +32,14 @@ Verify immediately if this login was unexpected
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[SSH login] --> B[System log<br/>journald]
-    B -->|live| C[agent.py<br/>limited user]
-    D[probe.py<br/>root, no network<br/>every minute] -->|readings| C
-    C --> E[(Local database<br/>SQLite)]
-    F[vuln.py<br/>daily] --> E
-    G[report.py<br/>daily and weekly] --> E
-    E --> H[Telegram group]
+```text
+SSH login --> system log --> agent.py --+
+                             (always on) |
+                                 ^       v
+Every minute --> probe.py -------+    database --> Telegram group
+                 (root, no network)      ^
+                                         |
+Daily ---------> vuln.py, report.py -----+
 ```
 
 **What happens when someone logs in:**
